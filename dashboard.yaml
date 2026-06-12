@@ -1,0 +1,222 @@
+title: Router Cudy R700
+views:
+  - title: Router
+    icon: mdi:router-network
+    type: panel
+    cards:
+      - type: custom:layout-card
+        layout_type: custom:grid-layout
+        layout:
+          grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr
+          grid-template-areas: |
+            "k1 k2 k3 k4 k5 k6 k7 k8 k9"
+            "sys sys wan wan lan lan top top chart"
+          gap: 4px
+          margin: 4px
+        cards:
+
+          # ── WIERSZ 1 ──────────────────────────────────────────────
+          - type: entity
+            entity: sensor.r700_v1_0_total_clients
+            name: Urządzenia
+            icon: mdi:devices
+            state_color: true
+            view_layout:
+              grid-area: k1
+
+          - type: entity
+            entity: sensor.r700_v1_0_wan1_public_ip
+            name: Publiczny IP
+            icon: mdi:earth
+            view_layout:
+              grid-area: k2
+
+          - type: entity
+            entity: sensor.r700_v1_0_total_download_speed
+            name: Pobieranie
+            icon: mdi:download-network
+            view_layout:
+              grid-area: k3
+
+          - type: entity
+            entity: sensor.r700_v1_0_total_upload_speed
+            name: Wysyłanie
+            icon: mdi:upload-network
+            view_layout:
+              grid-area: k4
+
+          - type: entity
+            entity: sensor.r700_v1_0_top_downloader_hostname
+            name: Top pobierający
+            icon: mdi:trophy-outline
+            view_layout:
+              grid-area: k5
+
+          - type: entity
+            entity: sensor.r700_v1_0_top_downloader_speed
+            name: Prędkość top ↓
+            icon: mdi:speedometer
+            view_layout:
+              grid-area: k6
+
+          - type: button
+            entity: button.r700_v1_0_reboot
+            name: Reboot
+            icon: mdi:restart
+            icon_height: 30px
+            tap_action:
+              action: call-service
+              service: button.press
+              service_data:
+                entity_id: button.r700_v1_0_reboot
+            confirmation:
+              text: Czy na pewno chcesz zrestartować router?
+            view_layout:
+              grid-area: k7
+
+          - type: button
+            entity: switch.r700_v1_0_vpn_enabled
+            name: VPN
+            icon: mdi:vpn
+            icon_height: 30px
+            tap_action:
+              action: toggle
+            state_color: true
+            view_layout:
+              grid-area: k8
+
+          - type: button
+            name: Panel routera
+            icon: mdi:router-wireless-settings
+            icon_height: 30px
+            tap_action:
+              action: url
+              url_path: http://192.168.10.1
+            view_layout:
+              grid-area: k9
+
+          # ── KOLUMNA 1: System ─────────────────────────────────────
+          - type: entities
+            title: System
+            icon: mdi:chip
+            view_layout:
+              grid-area: sys
+            entities:
+              - entity: sensor.r700_v1_0_firmware_version
+                name: Firmware
+              - entity: sensor.r700_v1_0_cpu_usage
+                name: CPU
+              - entity: sensor.r700_v1_0_ram_usage
+                name: RAM
+              - entity: sensor.r700_v1_0_local_time
+                name: Czas lokalny
+              - entity: sensor.r700_v1_0_uptime
+                name: Uptime (s)
+              - entity: update.cudy_router_update
+                name: Aktualizacja
+              - type: divider
+              - entity: switch.r700_v1_0_vpn_enabled
+                name: VPN
+              - entity: sensor.r700_v1_0_vpn_protocol
+                name: VPN protokół
+              - entity: sensor.r700_v1_0_vpn_clients
+                name: VPN klienci
+
+          # ── KOLUMNA 2: WAN ────────────────────────────────────────
+          - type: entities
+            title: WAN
+            icon: mdi:earth
+            view_layout:
+              grid-area: wan
+            entities:
+              - entity: sensor.r700_v1_0_wan1_public_ip
+                name: Publiczny IP
+                icon: mdi:check-circle-outline
+              - entity: sensor.r700_v1_0_wan1_ip
+                name: WAN IP
+              - entity: sensor.r700_v1_0_wan1_gateway
+                name: Gateway
+              - entity: sensor.r700_v1_0_wan1_protocol
+                name: Protokół
+              - entity: sensor.r700_v1_0_wan1_dns
+                name: DNS
+              - entity: sensor.r700_v1_0_wan1_session_download
+                name: Pobrane (sesja)
+              - entity: sensor.r700_v1_0_wan1_session_upload
+                name: Wysłane (sesja)
+              - entity: sensor.r700_v1_0_wan1_connected_time
+                name: Połączony od (s)
+
+          # ── KOLUMNA 3: LAN ────────────────────────────────────────
+          - type: entities
+            title: LAN
+            icon: mdi:lan
+            view_layout:
+              grid-area: lan
+            entities:
+              - entity: sensor.r700_v1_0_lan_ip
+                name: LAN IP
+              - entity: sensor.r700_v1_0_lan_mac
+                name: MAC
+              - entity: sensor.r700_v1_0_ip_start
+                name: DHCP start
+              - entity: sensor.r700_v1_0_ip_end
+                name: DHCP koniec
+              - entity: sensor.r700_v1_0_leasetime
+                name: Dzierżawa
+              - entity: sensor.r700_v1_0_lan_arp_entries
+                name: ARP entries
+              - entity: sensor.r700_v1_0_preferred_dns
+                name: Preferred DNS
+
+          # ── KOLUMNA 4: Top urządzenia ─────────────────────────────
+          - type: entities
+            title: Top urządzenia
+            icon: mdi:trophy-outline
+            view_layout:
+              grid-area: top
+            entities:
+              - entity: sensor.r700_v1_0_top_downloader_hostname
+                name: Top pobierający
+                icon: mdi:arrow-down-circle
+              - entity: sensor.r700_v1_0_top_downloader_mac
+                name: MAC
+                icon: mdi:identifier
+              - entity: sensor.r700_v1_0_top_downloader_speed
+                name: Prędkość ↓
+                icon: mdi:speedometer
+              - type: divider
+              - entity: sensor.r700_v1_0_top_uploader_hostname
+                name: Top wysyłający
+                icon: mdi:arrow-up-circle
+              - entity: sensor.r700_v1_0_top_uploader_mac
+                name: MAC
+                icon: mdi:identifier
+              - entity: sensor.r700_v1_0_top_uploader_speed
+                name: Prędkość ↑
+                icon: mdi:speedometer
+
+          # ── KOLUMNA 5: Wykres prędkości ───────────────────────────
+          - type: custom:apexcharts-card
+            header:
+              show: true
+              title: Prędkość sieci
+              show_states: true
+              colorize_states: true
+            graph_span: 1h
+            view_layout:
+              grid-area: chart
+            apex_config:
+              chart:
+                height: 400
+            series:
+              - entity: sensor.r700_v1_0_total_download_speed
+                name: "↓ Pobieranie"
+                color: "#639922"
+                stroke_width: 2
+                fill_raw: last
+              - entity: sensor.r700_v1_0_total_upload_speed
+                name: "↑ Wysyłanie"
+                color: "#185FA5"
+                stroke_width: 2
+                fill_raw: last
